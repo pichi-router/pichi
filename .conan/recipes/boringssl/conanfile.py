@@ -28,19 +28,12 @@ class BoringSSLConan(ConanFile):
     cmake_layout(self, src_folder="src")
 
   def source(self):
-    get(self, **self.conan_data["sources"][self.version], verify=False)
-    if int(self.version) >= 23:
-      s = "add_executable(bssl ${BSSL_SOURCES})"
-      a = "set_target_properties(bssl PROPERTIES MACOSX_BUNDLE False)"
-      replace_in_file(
-        self, os.path.join(self.source_folder, "CMakeLists.txt"),
-        s, f"{s}\n{a}")
-    else:
-      s = "install_if_enabled(TARGETS bssl DESTINATION ${INSTALL_DESTINATION_DEFAULT})"
-      a = "set_target_properties(bssl PROPERTIES MACOSX_BUNDLE False)"
-      replace_in_file(
-        self, os.path.join(self.source_folder, "tool", "CMakeLists.txt"),
-        s, f"{a}\n{s}")
+    get(self, f"{self.homepage}/+archive/{self.version}.tar.gz")
+    s = "add_executable(bssl ${BSSL_SOURCES})"
+    a = "set_target_properties(bssl PROPERTIES MACOSX_BUNDLE False)"
+    replace_in_file(
+      self, os.path.join(self.source_folder, "CMakeLists.txt"),
+      s, f"{s}\n{a}")
 
   def generate(self):
     tc = CMakeToolchain(self)

@@ -31,3 +31,6 @@ sources:
   3.12.0:
     sha256: cf152f47723876a7b8544925fc37183089933b95b9b30f41e79ab2f263ab7995
     url: https://github.com/randombit/botan/archive/3.12.0.tar.gz
+  3.13.0:
+    sha256: 9fbff1cd4fe7caff9bc146304dabf551e05a8beefdf03062b63d02cbb61f2e22
+    url: https://github.com/randombit/botan/archive/3.13.0.tar.gz

@@ -19,7 +19,7 @@ class PichiConan(ConanFile):
              "transparent": ["none", "pf", "iptables"]}
   default_options = {"shared": False, "fPIC": True, "build_test": True, "build_server": True,
                      "tls_fingerprint": False, "transparent": "none"}
-  requires = "boost/[>=1.72.0]", "botan/[>=3.5.0]", "libmaxminddb/[>=1.5.0]", "rapidjson/[>=1.1.0]"
+  requires = "boost/[>=1.77.0]", "botan/[>=3.5.0]", "libmaxminddb/[>=1.5.0]", "rapidjson/[>=1.1.0]"
   exports_sources = "CMakeLists.txt", "cmake/*", "include/*", "src/*", "server/*", "test/*"
 
   def config_options(self):
@@ -38,7 +38,7 @@ class PichiConan(ConanFile):
   def requirements(self):
     if self.options.tls_fingerprint:
       self.requires("brotli/[>=1.0.0]")
-      self.requires("boringssl/[>=18]")
+      self.requires("boringssl/[>=0.20260204.0]")
     else:
       self.requires("openssl/[>=3.0.0]")
 

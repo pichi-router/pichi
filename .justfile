@@ -199,11 +199,12 @@ _conan-host cmd build_type version shared: detect-host export \
   (_conan cmd "--version" version \
           "-s" "pichi/*:build_type=" + build_type \
           "-o" "shared=" + shared \
+          "-o" "pichi/*:tls_fingerprint=True" \
           if os() == "linux" { \
-            "-o pichi/*:tls_fingerprint=True -o pichi/*:transparent=iptables" \
+            "-o pichi/*:transparent=iptables" \
           } else if os() =~ "^(freebsd|macos)$" { \
-            "-o pichi/*:tls_fingerprint=True -o pichi/*:transparent=pf" \
-            } else if os() == "windows" { \
+            "-o pichi/*:transparent=pf" \
+          } else if os() == "windows" { \
             if shared == "True" { \
               "-s compiler.runtime=dynamic" \
             } else { \
