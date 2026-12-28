@@ -70,6 +70,8 @@ int main(int argc, char const* argv[])
       return 1;
     }
 
+    std::clog << std::unitbuf;
+
     errno = 0;
 
 #if defined(HAS_FORK) && defined(HAS_SETSID)
