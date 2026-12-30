@@ -39,8 +39,8 @@ int main(int argc, char const* argv[])
   desc.add_options()("help,h", "produce help message")("listen,l", po::value<std::string>(&listen)->default_value("::1"), "API server address")("port,p", po::value<uint16_t>(&port), "API server port")("geo,g", po::value<std::string>(&geo), "GEO file")("config,c", po::value<std::string>(&json), "Initial configration(JSON format)")("version,v", "show version")
 
 #if defined(HAS_FORK) && defined(HAS_SETSID)
-  ("daemon,d", "daemonize")("pid", po::value<std::string>(&pid_fn)->default_value("/var/run/pichi.pid"), "pid file")
-    ("log", po::value<std::string>(&log_fn)->default_value("/var/log/pichi.log"), "log file")
+      ("daemon,d",
+       "daemonize")("log", po::value<std::string>(&log_fn)->default_value("/var/log/pichi.log"), "log file")
 #endif  // HAS_SETUID && HAS_GETPWNAM
 #if defined(HAS_SETUID) && defined(HAS_GETPWNAM)
           ("user,u", po::value<std::string>(&user), "run as user")
@@ -48,6 +48,9 @@ int main(int argc, char const* argv[])
 #if defined(HAS_SETGID) && defined(HAS_GETGRNAM)
               ("group", po::value<std::string>(&group), "run as group")
 #endif  // HAS_SETGID && HAS_GETGRNAM
+#ifdef HAS_GETPID
+                  ("pid", po::value<std::string>(&pid_fn), "pid file")
+#endif  // HAS_GETPID
       ;
   auto vm = po::variables_map{};
 
@@ -77,14 +80,10 @@ int main(int argc, char const* argv[])
 #if defined(HAS_FORK) && defined(HAS_SETSID)
     if (vm.count("daemon")) {
       assertSuccess(chdir("/"));
-      auto pid_file = fs::path{pid_fn};
       auto log_file = fs::path{log_fn};
       auto pid      = fork();
       assertSuccess(pid);
       if (pid > 0) {
-        auto ec = sys::error_code{};
-        fs::create_directories(pid_file.parent_path(), ec);
-        if (!ec) std::ofstream{pid_file.string()} << pid << std::endl;
         exit(0);
       }
       setsid();
@@ -109,6 +108,14 @@ int main(int argc, char const* argv[])
       assertSuccess(setgid(grp->gr_gid));
     }
 #endif  // HAS_SETGID && HAS_GETGRNAM
+
+#ifdef HAS_GETPID
+    if (vm.count("pid")) {
+      auto ec = std::error_code{};
+      fs::create_directory(fs::path{pid_fn}.parent_path(), ec);
+      if (!ec) std::ofstream{pid_fn} << static_cast<int>(::getpid());
+    }
+#endif  // HAS_GETPID
 
 #if defined(HAS_SETUID) && defined(HAS_GETPWNAM)
     if (!user.empty()) {

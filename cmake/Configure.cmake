@@ -95,6 +95,7 @@ if(BUILD_SERVER)
   check_function_exists("close" HAS_CLOSE)
   check_function_exists("strerror_s" HAS_STRERROR_S)
   check_function_exists("strerror_r" HAS_STRERROR_R)
+  check_function_exists("getpid" HAS_GETPID)
 endif()
 
 configure_file(${CMAKE_SOURCE_DIR}/include/pichi/common/config.hpp.in

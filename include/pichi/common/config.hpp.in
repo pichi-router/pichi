@@ -18,6 +18,7 @@
 #cmakedefine HAS_CLOSE
 #cmakedefine HAS_STRERROR_S
 #cmakedefine HAS_STRERROR_R
+#cmakedefine HAS_GETPID
 
 #ifdef __GNUC__
 
