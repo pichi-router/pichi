@@ -10,5 +10,5 @@ jobs:
   android:
     uses: ./.github/workflows/conan.yml
     with:
-      image: ubuntu-24.04
+      image: ubuntu-26.04
       os: android

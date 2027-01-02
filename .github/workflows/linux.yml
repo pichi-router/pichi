@@ -10,4 +10,4 @@ jobs:
   linux:
     uses: ./.github/workflows/conan.yml
     with:
-      image: ubuntu-24.04
+      image: ubuntu-26.04
